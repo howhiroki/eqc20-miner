@@ -1,0 +1,13 @@
+[Unit]
+Description=EQC-20 QNTM CLI miner
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+WorkingDirectory=%h/eqc20-cli
+EnvironmentFile=/etc/eqc20-miner.env
+ExecStart=/usr/bin/node --use-env-proxy src/cli.ts mine --loop --threads 3 --max-gwei 10
+Restart=always
+RestartSec=10
+[Install]
+WantedBy=multi-user.target
